@@ -1,0 +1,22 @@
+import dotenv from 'dotenv';
+dotenv.config({ path: process.env.ENV_FILE ?? '../../.env' });
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import documentsRouter from './routes/documents.js';
+import analysisRouter from './routes/analysis.js';
+import './db/database.js';
+const app = express();
+app.use(helmet());
+app.use(cors({ origin: process.env.WEB_ORIGIN ?? 'http://localhost:5173' }));
+app.use(express.json({ limit: '1mb' }));
+app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'multi-document-intelligence-api' }));
+app.use('/api/documents', documentsRouter);
+app.use('/api/analysis', analysisRouter);
+app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  const message = error instanceof Error ? error.message : 'Unexpected server error';
+  const status = message.includes('File too large') ? 413 : message.includes('Unexpected field') ? 400 : 500;
+  res.status(status).json({ error: status === 500 ? 'Request could not be processed.' : message });
+});
+const port = Number(process.env.PORT ?? 4000);
+app.listen(port, () => console.log(`API listening on http://localhost:${port}`));

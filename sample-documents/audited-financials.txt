@@ -1,0 +1,7 @@
+SYNTHETIC SAMPLE — NOT REAL CUSTOMER DATA
+Audited Financial Summary
+Company: Northstar Foods Private Limited
+Address: 12 Lake Road, Pune, Maharashtra
+Annual Revenue: INR 5,40,000
+Financial Year: 2025-2026
+Auditor Note: Revenue value is illustrative and prepared only for software testing.
